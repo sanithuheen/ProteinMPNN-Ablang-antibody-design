@@ -1,0 +1,5 @@
+structure,method,n_designs,n_contact_rows,preserved_3A_pct,preserved_2A_pct,identity_conserved_pct,published_preserved_3A_pct,published_preserved_2A_pct,published_identity_conserved_pct,median_framework_rmsd_angstrom
+9NFU,baseline,100,1400,78.29,57.64,47.57,75.21,59.71,65.5,1.504
+9NFU,ensemble,100,1400,79.5,76.43,65.43,68.86,48.21,43.86,1.521
+9NH7,baseline,100,1400,86.71,73.86,8.14,81.87,63.53,15.27,1.453
+9NH7,ensemble,100,1400,62.29,46.5,9.36,53.2,41.93,22.0,1.433

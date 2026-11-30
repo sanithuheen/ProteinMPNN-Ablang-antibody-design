@@ -1,0 +1,257 @@
+{
+  "analysis": "antigen-contact residue analysis (Stage A + Stage B)",
+  "generated_utc": "2026-11-26T19:40:18+00:00",
+  "purpose": "Closes provenance gaps 2 and 3: the contact measurement code was never archived, and the 9NFU contact rows depended on a residue-mapping table that was never archived. Both are regenerated from the deposited structures by the scripts hashed below.",
+  "parameters": {
+    "contact_cutoff_angstrom": 5.0,
+    "preservation_thresholds_angstrom": [
+      2.0,
+      3.0
+    ],
+    "primary_preservation_threshold_angstrom": 3.0,
+    "antigen_include_hetatm": false,
+    "near_miss_margin_angstrom": 1.5,
+    "backbone_atoms_for_fit": [
+      "N",
+      "CA",
+      "C"
+    ],
+    "domains": {
+      "9NH7": {
+        "VHH": [
+          null,
+          null
+        ]
+      },
+      "9NFU": {
+        "VH": [
+          null,
+          130
+        ],
+        "VL": [
+          130,
+          null
+        ]
+      }
+    },
+    "cdr_motifs": {
+      "9NH7": {
+        "H1": "GKYVNLMS",
+        "H2": "ISFDGKKT",
+        "H3": "AASVVDSLGVGFYSY"
+      },
+      "9NFU": {
+        "H1": "GFSIKNTY",
+        "H2": "IWPANGKT",
+        "H3": "SRQLDPYNLYGNDV",
+        "L1": "SSSY",
+        "L2": "RNS",
+        "L3": "STMNNDGNLV"
+      }
+    },
+    "designed_ranges_table_m1": {
+      "9NH7": [
+        [
+          26,
+          33
+        ],
+        [
+          51,
+          58
+        ],
+        [
+          97,
+          111
+        ]
+      ],
+      "9NFU": [
+        [
+          26,
+          33
+        ],
+        [
+          51,
+          58
+        ],
+        [
+          97,
+          110
+        ],
+        [
+          166,
+          169
+        ],
+        [
+          187,
+          189
+        ],
+        [
+          226,
+          235
+        ]
+      ]
+    },
+    "antigen_chains": {
+      "9NH7": [
+        "B",
+        "H"
+      ],
+      "9NFU": [
+        "A"
+      ]
+    },
+    "antibody_chains": {
+      "9NH7": "E",
+      "9NFU": "C"
+    },
+    "expected_contact_count": {
+      "9NH7": 14,
+      "9NFU": 14
+    },
+    "framework_qc": {
+      "rmsd_outlier_angstrom": 3.0,
+      "rmsd_warn_angstrom": 1.5,
+      "min_identity": 0.98,
+      "min_framework_residues": 20
+    }
+  },
+  "inputs": {
+    "reference_structures": [
+      {
+        "path": "../structures/raw/9NH7_EBH.pdb",
+        "present": true,
+        "bytes": 647275,
+        "sha256": "fe93ec1670eb899b17ff6353c44fa47bf111392d013c8e72dbe4d8eb7e6cd39d"
+      },
+      {
+        "path": "../structures/raw/9NFU.pdb",
+        "present": true,
+        "bytes": 1252714,
+        "sha256": "7c1dc65b9043dd80ee903194c17c17ebd6b722e3dd66831579d82da563084387"
+      }
+    ],
+    "predictions": [
+      {
+        "path": "../esmfold_results/baseline/9NH7",
+        "present": true,
+        "n_files": 100,
+        "pattern": "*.pdb",
+        "combined_sha256": "e21399db8f5000863aaa5cd5c91cf7f48f6bb8c18b7a305e0f875273cc3637d3"
+      },
+      {
+        "path": "../esmfold_results/baseline/9NFU",
+        "present": true,
+        "n_files": 100,
+        "pattern": "*.pdb",
+        "combined_sha256": "0b138f573995a150087db8023c2316aeb24206d49a8ed9bb72849f9dd2beb81a"
+      },
+      {
+        "path": "../esmfold_results/ensemble/9NH7",
+        "present": true,
+        "n_files": 100,
+        "pattern": "*.pdb",
+        "combined_sha256": "6e058c0dd962a9b56e65e56d64c2d4f796c705a1e1d1404b361db2ca3fad3b08"
+      },
+      {
+        "path": "../esmfold_results/ensemble/9NFU",
+        "present": true,
+        "n_files": 100,
+        "pattern": "*.pdb",
+        "combined_sha256": "e9a52fd90bbb2e20b6aea3ddb03a9c8ec160bdacb97f1e22e38082088693b47f"
+      }
+    ]
+  },
+  "code": [
+    {
+      "path": "compute_contacts.py",
+      "present": true,
+      "bytes": 38821,
+      "sha256": "1197316f40999f43f7e15c2eb98bcffad0b7434afad4e8f589fe50dc85bb3358"
+    },
+    {
+      "path": "contact_statistics.py",
+      "present": true,
+      "bytes": 11230,
+      "sha256": "d42997060ed148db21d54ca21715434a239b88dab4850f104d53279fbfe0b265"
+    },
+    {
+      "path": "contact_sensitivity.py",
+      "present": true,
+      "bytes": 6816,
+      "sha256": "157deb19b48230806acabd141b2de799dba944ea3fecf592216e4d675a466899"
+    },
+    {
+      "path": "make_manifest.py",
+      "present": true,
+      "bytes": 7809,
+      "sha256": "9cbbe16ea5d910956e52239ad2bd44f38827c2027083cf534e6ec1c01a3d62a2"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "contact_analysis/contact_set_9NH7.csv",
+      "present": true,
+      "bytes": 695,
+      "sha256": "b454e68583db120ec2976ce7753f84ce36845a19aae98d025bbb7fbffd92b1c8"
+    },
+    {
+      "path": "contact_analysis/contact_set_9NFU.csv",
+      "present": true,
+      "bytes": 688,
+      "sha256": "22bd92146746192427dd60046a1ad12177f1380ee68ec6a023307af32b4060df"
+    },
+    {
+      "path": "contact_analysis/contact_set_summary.csv",
+      "present": true,
+      "bytes": 309,
+      "sha256": "81718ad1b5822e6a9b3197e0f70dbf0ea47ddd2afb865b973ae122d02d84694a"
+    },
+    {
+      "path": "contact_analysis/contact_rows.csv",
+      "present": true,
+      "bytes": 496665,
+      "sha256": "f1e6ad2771d6d1d36b52718636ce68f4f36595963e21e8a8930c9663e1560295"
+    },
+    {
+      "path": "contact_analysis/contact_per_design.csv",
+      "present": true,
+      "bytes": 33752,
+      "sha256": "e90066a4bcddddfcbad59fb904a61ad36abafa9bbe2cceef7eca48fa18ad6725"
+    },
+    {
+      "path": "contact_analysis/contact_summary.csv",
+      "present": true,
+      "bytes": 475,
+      "sha256": "43bc692af1bd063173768d5dd603cbce451b50e9517a6b71eaa8ff4fca4841e6"
+    },
+    {
+      "path": "contact_analysis/contact_statistics.csv",
+      "present": true,
+      "bytes": 1132,
+      "sha256": "05448d7b938ac68f99493d820b115eb8395c57dfaf9ab2975b3fc5e3dd87643b"
+    },
+    {
+      "path": "contact_analysis/contact_sensitivity.csv",
+      "present": true,
+      "bytes": 1467,
+      "sha256": "823f464a33e02132d39a88ba4ce104a380c808c4102f9602656e780f5152493f"
+    }
+  ],
+  "environment": {
+    "python": "3.14.7",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6",
+    "biopython": "1.88"
+  },
+  "platform": {
+    "system": "Linux",
+    "release": "6.18.33.2-microsoft-standard-WSL2",
+    "machine": "x86_64"
+  },
+  "git": {
+    "commit": "93d4a78c0ee7c633e11bc3c43e8921960ca48825",
+    "branch": "main",
+    "dirty": true
+  }
+}

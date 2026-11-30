@@ -1,0 +1,15 @@
+structure,chain,ref_index,resnum,icode,loop,domain,ref_aa,ref_resname,min_dist_to_antigen_angstrom,n_antigen_atom_pairs_within_cutoff,in_designed_set
+9NH7,E,21,27,,H1,VHH,K,LYS,4.772,1,1
+9NH7,E,22,28,,H1,VHH,Y,TYR,4.66,3,1
+9NH7,E,24,30,,H1,VHH,N,ASN,3.909,4,1
+9NH7,E,25,31,,H1,VHH,L,LEU,4.352,3,1
+9NH7,E,82,100,,H3,VHH,V,VAL,4.181,3,1
+9NH7,E,83,101,,H3,VHH,V,VAL,4.398,3,1
+9NH7,E,84,102,,H3,VHH,D,ASP,4.764,3,1
+9NH7,E,85,103,,H3,VHH,S,SER,4.759,1,1
+9NH7,E,87,105,,H3,VHH,G,GLY,4.953,2,1
+9NH7,E,88,106,,H3,VHH,V,VAL,4.025,7,1
+9NH7,E,89,107,,H3,VHH,G,GLY,2.698,25,1
+9NH7,E,90,108,,H3,VHH,F,PHE,3.742,16,1
+9NH7,E,91,109,,H3,VHH,Y,TYR,2.63,10,1
+9NH7,E,92,110,,H3,VHH,S,SER,3.517,14,1

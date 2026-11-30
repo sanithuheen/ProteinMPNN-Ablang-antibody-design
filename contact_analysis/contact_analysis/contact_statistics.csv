@@ -1,0 +1,5 @@
+structure,measure,measure_label,u_convention,n_a,n_b,median_a,median_b,mean_a,mean_b,U,U_max,p_permutation,p_asymptotic_tie_corrected,hl_shift_a_minus_b,hl_ci_low,hl_ci_high,rank_biserial_r,cles,n_tied_observations,q_bh_reference_only
+9NFU,preserved_3A_rate,3 A preservation rate,baseline_first,100,100,0.785714,0.785714,0.782857,0.795,4148.0,10000,0.021299787002129977,0.02129734152982767,0.0,-0.071428,0.0,-0.1704,0.4148,194,0.02839971600283997
+9NFU,identity_conserved_rate,sequence conservation rate,baseline_first,100,100,0.5,0.642857,0.475714,0.654286,534.5,10000,9.99990000099999e-06,1.2014988645381346e-28,-0.214285,-0.214286,-0.142857,-0.8931,0.0534,192,1.999980000199998e-05
+9NH7,preserved_3A_rate,3 A preservation rate,baseline_first,100,100,0.857143,0.642857,0.867143,0.622857,7897.0,10000,9.99990000099999e-06,3.8163293959546233e-14,0.214286,0.142857,0.357143,0.5794,0.7897,189,1.999980000199998e-05
+9NH7,identity_conserved_rate,sequence conservation rate,baseline_first,100,100,0.071429,0.071429,0.081429,0.093572,4411.5,10000,0.05223947760522395,0.054261829032155075,0.0,0.0,0.0,-0.1177,0.4411,195,0.05223947760522395

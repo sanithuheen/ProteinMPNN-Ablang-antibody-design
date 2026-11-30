@@ -1,0 +1,13 @@
+cutoff_angstrom,structure,measure,measure_label,n_contact_residues,mean_a_pct,mean_b_pct,u_a_first,p_asymptotic,significant_at_0.05,direction
+4.0,9NFU,preserved_3A_rate,3 A preservation,11,72.36,73.91,4148.0,0.02129734152982767,1,ensemble higher
+4.0,9NFU,identity_conserved_rate,sequence conservation,11,60.55,65.18,3647.0,0.0005614556855007288,1,ensemble higher
+4.0,9NH7,preserved_3A_rate,3 A preservation,5,80.2,73.2,6733.0,1.2861201486459885e-10,1,baseline higher
+4.0,9NH7,identity_conserved_rate,sequence conservation,5,0.8,0.0,5200.0,0.044408980475342884,1,baseline higher
+4.5,9NFU,preserved_3A_rate,3 A preservation,12,74.67,76.08,4148.0,0.02129734152982767,1,ensemble higher
+4.5,9NFU,identity_conserved_rate,sequence conservation,12,55.5,68.0,1664.5,5.223205014498359e-17,1,ensemble higher
+4.5,9NH7,preserved_3A_rate,3 A preservation,9,89.0,71.44,7822.0,4.136088145410657e-18,1,baseline higher
+4.5,9NH7,identity_conserved_rate,sequence conservation,9,1.11,4.22,3614.0,3.522785340439125e-06,1,ensemble higher
+5.0,9NFU,preserved_3A_rate,3 A preservation,14,78.29,79.5,4148.0,0.02129734152982767,1,ensemble higher
+5.0,9NFU,identity_conserved_rate,sequence conservation,14,47.57,65.43,534.5,1.2014988645381346e-28,1,ensemble higher
+5.0,9NH7,preserved_3A_rate,3 A preservation,14,86.71,62.29,7897.0,3.8163293959546233e-14,1,baseline higher
+5.0,9NH7,identity_conserved_rate,sequence conservation,14,8.14,9.36,4411.5,0.054261829032155075,0,no difference
