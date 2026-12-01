@@ -1,0 +1,7 @@
+structure,measure,n_baseline,n_ensemble,mean_baseline,mean_ensemble,diff_pp,ci_low,ci_high,ci_method,welch_low,welch_high,delta_pp,verdict,published_diff_pp,drift_vs_published,nonquantised_values
+9NH7,"Preserved, 3 A",100,100,86.7143,62.2857,-24.4286,-29.0714,-19.9286,BCa,-29.052,-19.8052,7.1429,INFERIOR,-24.42,0.0086,0
+9NH7,"Preserved, 2 A",100,100,73.8572,46.5,-27.3572,-31.5715,-22.8572,BCa,-31.7908,-22.9235,7.1429,INFERIOR,-27.36,0.0028,0
+9NH7,Identity conserved,100,100,8.1429,9.3572,1.2143,0.0714,2.3571,BCa,0.0176,2.4109,7.1429,EQUIVALENT,1.22,0.0057,0
+9NFU,"Preserved, 3 A",100,100,78.2857,79.5,1.2143,-0.6429,2.9286,BCa,-0.597,3.0255,7.1429,EQUIVALENT,1.21,0.0043,0
+9NFU,"Preserved, 2 A",100,100,57.6429,76.4286,18.7857,17.5714,19.8571,BCa,17.6366,19.9347,7.1429,SUPERIOR,18.79,0.0043,0
+9NFU,Identity conserved,100,100,47.5714,65.4286,17.8572,15.8571,19.8572,BCa,15.7848,19.9296,7.1429,SUPERIOR,17.86,0.0028,0
