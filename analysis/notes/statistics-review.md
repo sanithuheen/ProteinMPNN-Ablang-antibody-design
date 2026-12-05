@@ -3,9 +3,9 @@
 Read-only analysis of the per-design tables in this repository. Scripts are in
 `analysis/scripts/`. Every number below is reproducible from those files.
 
-The three headline results hold up. Two statistical presentations do not, and one number in the
-sensitivity analysis looks like it may not have been recomputed. Taking these in order of how
-badly they would hurt at review.
+The three headline results hold up. Two statistical presentations do not. A third item, an
+identical test statistic across the three contact cutoffs, looked wrong and turns out to be
+correct; section 3 shows why. Taking these in order of how badly they would hurt at review.
 
 ---
 
@@ -57,10 +57,10 @@ arrive, rather than reporting another 1e-18.
 
 That rerun is one BioPhi scoring run from done.
 
-## 3. The contact-cutoff sensitivity has one cell that looks unrecomputed. Needs a check.
+## 3. The contact-cutoff sensitivity is correct. The identical statistic is arithmetic, not a copy.
 
 The contact cutoff sensitivity analysis covers 4.0, 4.5 and 5.0 Å.
-For 9NFU preservation, the test statistic is **identical at all three cutoffs**:
+For 9NFU preservation, the test statistic is identical at all three cutoffs:
 
 | Cutoff | contact residues | baseline % | ensemble % | U | p |
 |---|---|---|---|---|---|
@@ -68,14 +68,33 @@ For 9NFU preservation, the test statistic is **identical at all three cutoffs**:
 | 4.5 Å | 12 | 74.67 | 76.08 | 4148.0 | 2.129734e-02 |
 | 5.0 Å | 14 | 78.29 | 79.50 | 4148.0 | 2.129734e-02 |
 
-The means change, so the rates were recomputed. But U and p are identical to seven significant
-figures across three different contact-residue counts. For comparison, 9NH7 preservation moves
-(6733, 7822, 7897) and 9NFU identity conservation moves a great deal (3647, 1664.5, 534.5).
+We flagged this as possibly uncomputed and then checked it. It is correct, and no re-run is
+needed. The residues that enter the 9NFU contact set when the cutoff widens are preserved at
+3 Å in every one of the 200 designs, in both arms. Adding the same constant to every design's
+numerator while the denominator grows is a strictly monotone transform of each design's rate, so
+every rank and every tie survives unchanged, and so do U and the tie-corrected p.
 
-A rank-preserving shift can leave U unchanged, so this is not proof of an error. But the tie
-structure should change when the denominator goes from 11 to 12 to 14, and a tie-corrected p
-should move with it. **Someone should re-run that one cell before submission.** If it is real it
-is a nice robustness point. If it is a copy of the 5.0 Å result, the sensitivity analysis does not yet do what it claims.
+The arithmetic confirms it in all four cells. Predicting each wider-cutoff mean from the narrower
+one under that assumption, as `cutoff_sensitivity_check.py` does:
+
+| Step | added residues | arm | predicted | observed |
+|---|---|---|---|---|
+| 4.0 → 4.5 Å | 1 | baseline | 74.66% | 74.67% |
+| 4.0 → 4.5 Å | 1 | ensemble | 76.08% | 76.08% |
+| 4.5 → 5.0 Å | 2 | baseline | 78.29% | 78.29% |
+| 4.5 → 5.0 Å | 2 | ensemble | 79.50% | 79.50% |
+
+The same check explains why 9NH7 behaves differently, which is the useful half of this result.
+There the added residues are not preserved everywhere: at 4.0 → 4.5 Å the baseline arm matches
+the prediction exactly (89.00% predicted, 89.00% observed) while the ensemble arm falls 13.67
+points short of it, and at 4.5 → 5.0 Å both arms fall short. The added 9NH7 contacts are
+differentially preserved between the arms, the ranks change, and U moves (6733, 7822, 7897).
+That contrast is worth one sentence in the paper, because the stable 9NFU statistic and the
+moving 9NH7 statistic have the same cause.
+
+This does not license a claim that the 9NFU result is robust in any deeper sense. The unchanged
+p reflects that widening the cutoff on 9NFU adds no information, not that the effect was tested
+three times and held.
 
 ## 4. The noninferiority verdicts are sound, with one caveat about the margin.
 
