@@ -1,0 +1,12 @@
+structure,method,n_designs,n_contact_rows,preserved_3A_pct,preserved_2A_pct,identity_conserved_pct,published_preserved_3A_pct,published_preserved_2A_pct,published_identity_conserved_pct,median_framework_rmsd_angstrom
+9NFU,abl_others_baseline,100,1400,88.57,82.07,81.29,,,,1.515
+9NFU,abl_others_ensemble,100,1400,89.21,82.21,83.64,,,,1.517
+9NFU,tierb_full_baseline,100,1400,70.36,59.79,42.93,,,,1.513
+9NFU,tierb_full_ensemble,100,1400,79.5,76.43,65.43,,,,1.521
+9NFU,tierb_h3prot,100,1400,83.79,70.07,57.07,,,,1.523
+9NH7,abl_others_baseline,100,1400,39.71,33.0,71.86,,,,1.41
+9NH7,abl_others_ensemble,100,1400,48.79,29.14,71.43,,,,1.438
+9NH7,tierb_anchor,100,1400,74.5,54.93,9.64,,,,1.433
+9NH7,tierb_full_baseline,100,1400,87.14,72.43,16.07,,,,1.464
+9NH7,tierb_full_ensemble,100,1400,62.29,46.5,9.36,,,,1.433
+9NH7,tierb_h3prot,100,1400,90.43,69.43,13.93,,,,1.428

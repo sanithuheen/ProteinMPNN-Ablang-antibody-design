@@ -1,0 +1,73 @@
+CDR-H3 rigid-body decomposition and anchor detachment
+========================================================================
+rmsd_fw     H3 backbone RMSD after fitting the framework (existing convention)
+rmsd_shape  H3 backbone RMSD after fitting H3 on itself (shape only)
+rigid       sqrt(rmsd_fw^2 - rmsd_shape^2), the placement part
+
+[9NH7] 15 modelled H3 positions, 68 framework residues in H3's domain
+[9NH7] anchors from Stage A: 97A, 98A, 104L, 111Y
+[9NH7] baseline: 100 predictions measured
+[9NH7] ensemble: 100 predictions measured
+
+[9NFU] 14 modelled H3 positions, 63 framework residues in H3's domain
+[9NFU] anchors from Stage A: 97S, 99Q, 103Y, 104N, 105L, 106Y, 108N
+[9NFU] baseline: 100 predictions measured
+[9NFU] ensemble: 100 predictions measured
+
+VALIDITY
+------------------------------------------------------------------------
+  framework-fit outliers (>3.0 A): 0 of 400
+  [9NH7] framework RMSD 1.44 +/- 0.02 A
+  [9NH7] rmsd_fw by arm (compare with Table S1 medians): baseline 0.896, ensemble 2.275
+  [9NFU] framework RMSD 1.01 +/- 0.01 A
+  [9NFU] rmsd_fw by arm (compare with Table S1 medians): baseline 2.939, ensemble 3.059
+
+  If rmsd_fw does not reproduce the Table S1 CDR-H3 medians (9NH7 0.896 /
+  2.275, 9NFU 2.939 / 3.059) the mapping or the domain split is wrong.
+  Stop and fix that before reading anything below.
+
+TEST 1 - is the extra deviation placement or shape?
+------------------------------------------------------------------------
+  [9NH7]
+    rmsd_fw            base   0.896  ens   2.275  diff  +1.379 A    p = 2.16e-23
+    rmsd_shape         base   0.413  ens   0.808  diff  +0.395 A    p = 2.1e-27
+    rigid              base   0.799  ens   2.141  diff  +1.342 A    p = 2.28e-21
+    centroid_shift     base   0.338  ens   1.437  diff  +1.099 A    p = 2.81e-12
+    body_rotation_deg  base   7.836  ens  19.363  diff +11.528 deg  p = 5.18e-25
+    h3_plddt           base  80.145  ens  69.129  diff -11.016      p = 1.04e-28
+
+  [9NFU]
+    rmsd_fw            base   2.939  ens   3.059  diff  +0.121 A    p = 0.0437
+    rmsd_shape         base   2.088  ens   2.363  diff  +0.275 A    p = 2.26e-17
+    rigid              base   2.071  ens   1.956  diff  -0.115 A    p = 0.000639
+    centroid_shift     base   1.672  ens   0.942  diff  -0.730 A    p = 5.02e-33
+    body_rotation_deg  base  18.688  ens  26.273  diff  +7.585 deg  p = 1.31e-14
+    h3_plddt           base  69.839  ens  65.742  diff  -4.097      p = 5.32e-33
+
+  Reading: a rise in rmsd_fw and centroid_shift with rmsd_shape roughly
+  unchanged means the loop is folded correctly and placed wrongly, which
+  is the 'moves as a body' claim. If rmsd_shape rises with the rest, the
+  loop is being misfolded and that claim must come out of the paper.
+  Read h3_plddt beside it: a confidence rise that tracks the effect is
+  Limitation (e) and belongs in the same sentence as the result.
+
+TEST 2 - do the anchors detach?
+------------------------------------------------------------------------
+  Minimum heavy-atom distance from each anchor to its Stage A partners.
+  Deposited distance in brackets. A rise means the anchor has let go.
+
+  [9NH7]
+    97A  [2.85 A]  base   2.91  ens   2.85  diff  -0.06 A  p = 1.06e-26
+    98A  [4.23 A]  base   2.62  ens   3.76  diff  +1.14 A  p = 1.06e-20
+    104L  [3.79 A]  base   3.04  ens   3.80  diff  +0.76 A  p = 2.28e-22
+    111Y  [4.07 A]  base   3.91  ens   3.52  diff  -0.39 A  p = 2.24e-28
+
+  [9NFU]
+    97S  [2.89 A]  base   2.74  ens   2.79  diff  +0.05 A  p = 3.36e-34
+    99Q  [3.18 A]  base   3.96  ens   2.96  diff  -0.99 A  p = 1.76e-28
+    103Y  [3.22 A]  base   6.30  ens   6.12  diff  -0.19 A  p = 0.0364
+    104N  [3.06 A]  base   1.85  ens   3.58  diff  +1.73 A  p = 8.61e-12
+    105L  [3.71 A]  base   5.05  ens   3.62  diff  -1.43 A  p = 6.04e-25
+    106Y  [3.76 A]  base   4.43  ens   6.14  diff  +1.71 A  p = 9.33e-24
+    108N  [2.57 A]  base   4.06  ens   2.86  diff  -1.20 A  p = 2.56e-34
+

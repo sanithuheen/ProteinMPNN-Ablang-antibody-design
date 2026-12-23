@@ -93,12 +93,61 @@ PREDICTIONS = {
     },
 }
 
+# --- Loop-group ablation arms, folded by ESMFold_on_Ablation.py ---
+# Run these with  --ablation : the flag SWAPS these in for PREDICTIONS above
+# and redirects output to OUT_DIR_ABLATION, so a main-arm run and an ablation
+# run never overwrite each other.
+#
+# READ BEFORE INTERPRETING: in the *others* condition CDR-H3 carries its NATIVE
+# deposited sequence in BOTH arms. Absolute preservation rates from those arms
+# are therefore NOT comparable with Table II, whose arms design H3 from
+# scratch, and identity conservation at H3 contacts is 100% by construction.
+# Only the matched ensemble-vs-baseline contrast WITHIN a condition is valid.
+ABLATION_PREDICTIONS = {
+    "abl_others_ensemble": {
+        "9NH7": "../esmfold_results/abl_others_ensemble/9NH7",
+        "9NFU": "../esmfold_results/abl_others_ensemble/9NFU",
+    },
+    "abl_others_baseline": {
+        "9NH7": "../esmfold_results/abl_others_baseline/9NH7",
+        "9NFU": "../esmfold_results/abl_others_baseline/9NFU",
+    },
+    "abl_cdrh3_ensemble": {
+        "9NH7": "../esmfold_results/abl_cdrh3_ensemble/9NH7",
+        "9NFU": "../esmfold_results/abl_cdrh3_ensemble/9NFU",
+    },
+    "abl_cdrh3_baseline": {
+        "9NH7": "../esmfold_results/abl_cdrh3_baseline/9NH7",
+        "9NFU": "../esmfold_results/abl_cdrh3_baseline/9NFU",
+    },
+    # TIER B: Full-CDR design with the AbLang prior suppressed atchosen positions.
+    # Unlike the ablation arms above, these design every CDR position, so they
+    # ARE directly comparable withTables I and II.
+    "tierb_anchor": {
+        "9NH7": "../esmfold_results/tierb_anchor/9NH7",
+        "9NFU": "../esmfold_results/tierb_anchor/9NFU",
+    },
+    "tierb_h3prot": {
+        "9NH7": "../esmfold_results/tierb_h3prot/9NH7",
+        "9NFU": "../esmfold_results/tierb_h3prot/9NFU",
+    },
+    "tierb_full_ensemble": {
+        "9NH7": "../esmfold_results/tierb_full_ensemble/9NH7",
+        "9NFU": "../esmfold_results/tierb_full_ensemble/9NFU",
+    },
+    "tierb_full_baseline": {
+        "9NH7": "../esmfold_results/tierb_full_baseline/9NH7",
+        "9NFU": "../esmfold_results/tierb_full_baseline/9NFU",
+    },
+}
+
 # --- Which stages to run: "A", "B", or both. Override on the command line
 #     with  --stage a  /  --stage b  /  --stage all
 STAGES = ("A", "B")
 
 # --- Where results go ---
 OUT_DIR = "contact_analysis"
+OUT_DIR_ABLATION = "contact_analysis_ablation"
 
 # --- Contact definition ---
 CONTACT_CUTOFF = 5.0        # Angstrom, any antibody atom to any antigen atom
@@ -870,6 +919,8 @@ def write_csv(path, fieldnames, rows):
 
 
 def main(argv=None):
+    global PREDICTIONS
+
     argv = sys.argv[1:] if argv is None else argv
     stages = tuple(s.upper() for s in STAGES)
     if "--stage" in argv:
@@ -878,7 +929,20 @@ def main(argv=None):
         if want == "b":
             print("[note] Stage B needs Stage A's contact set, so both run.")
 
-    out_dir = Path(OUT_DIR)
+    # --ablation: measure the loop-group ablation arms instead of the main
+    # arms, writing to a separate folder. Stage A is unchanged either way --
+    # same two deposited complexes, same 14 contact residues each.
+    out_dir_name = OUT_DIR
+    if "--ablation" in argv:
+        PREDICTIONS = ABLATION_PREDICTIONS
+        out_dir_name = OUT_DIR_ABLATION
+        print("[mode] ABLATION arms -> " + out_dir_name)
+        print("       Reminder: in the 'others' condition CDR-H3 is NATIVE in "
+              "both arms.\n"
+              "       Compare ensemble vs baseline WITHIN a condition only; "
+              "not against Table II.\n")
+
+    out_dir = Path(out_dir_name)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     contact_sets, summary_a, stage_a_ok = {}, [], True

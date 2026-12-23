@@ -1,0 +1,16 @@
+structure,resnum,ref_aa,domain,is_antigen_contact,n_framework_contacts,n_crossdomain_contacts,n_hallmark_contacts,n_support_contacts,has_support,rsasa_free,framework_partners,crossdomain_partners,hallmark_partners
+9NH7,97,A,VHH,0,3,0,0,3,1,0.183,34L@3.32;35G@2.85;112W@4.2,,
+9NH7,98,A,VHH,0,1,0,0,1,1,0.203,34L@4.23,,
+9NH7,99,S,VHH,0,0,0,0,0,0,0.1,,,
+9NH7,100,V,VHH,1,0,0,0,0,0,0.607,,,
+9NH7,101,V,VHH,1,0,0,0,0,0,0.256,,,
+9NH7,102,D,VHH,1,0,0,0,0,0,0.467,,,
+9NH7,103,S,VHH,1,0,0,0,0,0,0.388,,,
+9NH7,104,L,VHH,0,3,0,1,3,1,0.254,47A@4.27;50A@4.26;59Y@3.79,,47A@4.27
+9NH7,105,G,VHH,1,0,0,0,0,0,0.429,,,
+9NH7,106,V,VHH,1,0,0,0,0,0,0.517,,,
+9NH7,107,G,VHH,1,0,0,0,0,0,0.764,,,
+9NH7,108,F,VHH,1,0,0,0,0,0,0.168,,,
+9NH7,109,Y,VHH,1,0,0,0,0,0,0.195,,,
+9NH7,110,S,VHH,1,0,0,0,0,0,0.645,,,
+9NH7,111,Y,VHH,0,2,0,0,2,1,0.109,2V@4.32;96C@4.07,,

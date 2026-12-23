@@ -1,0 +1,25 @@
+Anchor residue identity against the CDR-H3 swing  [9NH7]
+========================================================================
+swing = rmsd_fw > 3.5 A (the gap between the two Stage C modes)
+
+[baseline]  0 of 100 designs swing
+   97A  deposited=A  held[100]: G:100   swung[0]: -
+   98A  deposited=A  held[100]: L:100   swung[0]: -
+   104L  deposited=L  held[100]: I:100   swung[0]: -
+   111Y  deposited=Y  held[100]: Y:67 F:20 V:13   swung[0]: -
+
+[ensemble]  36 of 100 designs swing
+   97A  deposited=A  held[64]: A:64   swung[36]: A:36
+        mean volume  held   88.6  swung   88.6  A^3   diff   -0.0   p = nan
+   98A  deposited=A  held[64]: K:64   swung[36]: K:36
+        mean volume  held  168.6  swung  168.6  A^3   diff   +0.0   p = nan
+   104L  deposited=L  held[64]: I:59 L:3 S:1 G:1   swung[36]: G:21 S:8 I:4 A:3
+        mean volume  held  163.8  swung   80.7  A^3   diff  -83.1   p = 1.54e-17
+   111Y  deposited=Y  held[64]: I:53 Y:11   swung[36]: I:29 Y:7
+        mean volume  held  171.3  swung  171.9  A^3   diff   +0.6   p = 0.783
+
+Reading: if the swung designs carry a systematically smaller residue at
+104 than the designs that hold, the sequence cause is identified and the
+mechanism is complete. If the two groups carry the same residues, say so
+in the paper -- the trigger is then unidentified and the claim stops at
+the association Stage C measured.

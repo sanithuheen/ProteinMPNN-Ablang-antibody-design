@@ -1,0 +1,34 @@
+FR2 register check and camelid hallmark identity
+================================================================
+Reference for the register: human IGHV3-23 FR2, Kabat 36-49.
+
+[9NH7] FR2 observed (author numbered): 36W 37F 38R 39Q 40A 44G 45L 46E 47A 48V 49A
+[9NH7] author==Kabat register across FR2: True
+[9NH7]   Kabat 37: V (IGHV3-23) -> F   CAMELID HALLMARK
+[9NH7]   Kabat 44: G (IGHV3-23) -> G   human-type
+[9NH7]   Kabat 45: L (IGHV3-23) -> L   human-type
+[9NH7]   Kabat 47: W (IGHV3-23) -> A   CAMELID HALLMARK
+
+[9NFU] FR2 observed (author numbered): 36W 37V 38R 39Q 40A 41P 42G 43K 44G 45L 46E 47W 48V 49A
+[9NFU] author==Kabat register across FR2: True
+[9NFU]   Kabat 37: V (IGHV3-23) -> V   human-type
+[9NFU]   Kabat 44: G (IGHV3-23) -> G   human-type
+[9NFU]   Kabat 45: L (IGHV3-23) -> L   human-type
+[9NFU]   Kabat 47: W (IGHV3-23) -> W   human-type
+
+CDR-H3 intramolecular support summary
+================================================================
+[9NH7] 15 modelled H3 positions, 10 of them antigen contacts
+[9NH7]   positions with any intramolecular packing partner: 4 / 15
+[9NH7]   cross-domain (VL) partners: 0 positions
+[9NH7]   hallmark-face partners: 1 positions
+[9NH7]   ANTIGEN-CONTACT positions with any support: 0 / 10
+[9NH7]   median rSASA of H3 in the free antibody: 0.256
+
+[9NFU] 14 modelled H3 positions, 7 of them antigen contacts
+[9NFU]   positions with any intramolecular packing partner: 7 / 14
+[9NFU]   cross-domain (VL) partners: 5 positions
+[9NFU]   hallmark-face partners: 0 positions
+[9NFU]   ANTIGEN-CONTACT positions with any support: 3 / 7
+[9NFU]   median rSASA of H3 in the free antibody: 0.275
+

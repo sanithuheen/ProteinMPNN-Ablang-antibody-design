@@ -1,0 +1,73 @@
+CDR-H3 perturbation under the humanness prior, against Stage A support
+========================================================================
+
+Design sets (pseudo-replication check)
+  9NH7_baseline          n=100  distinct=94
+  9NH7_ensemble          n=100  distinct=76
+  9NFU_baseline          n=100  distinct=100
+  9NFU_ensemble          n=100  distinct=100
+
+[9NH7] 15 H3 positions, 10 antigen contacts
+  supported positions         : 4 / 15
+  supported AMONG contacts    : 0 / 10
+  mean JS divergence, all H3  : 0.425 bits
+  mean JS divergence, supported / unsupported : 0.725 / 0.316
+  mean d_displacement at contacts : +1.81 A
+
+[9NFU] 14 H3 positions, 7 antigen contacts
+  supported positions         : 7 / 14
+  supported AMONG contacts    : 3 / 7
+  mean JS divergence, all H3  : 0.503 bits
+  mean JS divergence, supported / unsupported : 0.504 / 0.502
+  mean d_displacement at contacts : +0.01 A
+
+TEST 1 - within 9NFU, do supported H3 contacts move less?
+------------------------------------------------------------------------
+  supported n=3, unsupported n=4
+  mean d_displacement, supported minus unsupported = +0.273 A   perm p = 0.8862 
+  This is the only within-system test available. n is 7 positions; read it
+  as descriptive.
+
+TEST 2 - does support predict rewriting (JS divergence)?
+------------------------------------------------------------------------
+  [9NH7] supported minus unsupported JS = +0.409 bits  perm p = 0.0998 
+           Spearman(n_support, JS) rho = +0.466  p = 0.080  (n=15)
+  [9NFU] supported minus unsupported JS = +0.002 bits  perm p = 1.0000 
+           Spearman(n_support, JS) rho = -0.127  p = 0.666  (n=14)
+
+TEST 3 - pooled, support vs displacement change at H3 contacts
+------------------------------------------------------------------------
+  pooled n=17 positions; supported minus unsupported = -1.098 A  perm p = 0.3921
+  Spearman(n_support, d_displacement) rho = -0.260  p = 0.313
+
+  CONFOUND - read before quoting the pooled number.
+  On 9NH7, 0 of 10 H3 antigen contacts have any support.
+  Support is therefore almost perfectly confounded with system, and the
+  pooled contrast cannot separate 'unsupported' from 'is the nanobody'.
+  Two complexes cannot break that confound. State it; do not test around it.
+
+TEST 4 - is the displacement explained by rewriting the contact residues?
+------------------------------------------------------------------------
+  If the prior damaged the interface by substituting the contacting residues,
+  per-position rewriting (JS) and per-position displacement change would track.
+  [9NH7] Spearman(JS, d_displacement) rho = -0.018  p = 0.960  (n=10)
+           mean JS: contacts 0.347 vs non-contacts 0.581
+  [9NFU] Spearman(JS, d_displacement) rho = -0.144  p = 0.758  (n=7)
+           mean JS: contacts 0.475 vs non-contacts 0.531
+
+  H3 positions with framework/VL support - the loop's anchors:
+  [9NH7] 4 anchors, mean JS 0.725, mean |d_volume| 19.4 A^3
+       97A  support=3 xdom=0 hallmark=0 rSASA=0.18  JS=1.000  G->A  dVol=+28.5
+       98A  support=1 xdom=0 hallmark=0 rSASA=0.20  JS=1.000  L->K  dVol=+1.9
+      104L  support=3 xdom=0 hallmark=1 rSASA=0.25  JS=0.216  I->I  dVol=-32.8
+      111Y  support=2 xdom=0 hallmark=0 rSASA=0.11  JS=0.683  Y->I  dVol=-14.3
+  [9NFU] 7 anchors, mean JS 0.504, mean |d_volume| 5.3 A^3
+       97S  support=3 xdom=0 hallmark=0 rSASA=0.12  JS=0.000  A->A  dVol=+0.0
+       99Q  support=1 xdom=0 hallmark=0 rSASA=0.05  JS=0.968  R->E  dVol=-22.6
+      103Y  support=1 xdom=1 hallmark=0 rSASA=0.68  JS=0.374  F->Y  dVol=-0.4
+      104N  support=2 xdom=2 hallmark=0 rSASA=0.29  JS=0.686  N->Y  dVol=+13.1
+      105L  support=2 xdom=2 hallmark=0 rSASA=0.47  JS=0.880  F->Y  dVol=+0.6
+      106Y  support=2 xdom=2 hallmark=0 rSASA=0.47  JS=0.000  Y->Y  dVol=+0.0
+      108N  support=4 xdom=2 hallmark=0 rSASA=0.09  JS=0.621  I->L  dVol=+0.5
+
+Per-position table: output/h3_perturbation.csv
