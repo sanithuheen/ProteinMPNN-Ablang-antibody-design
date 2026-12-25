@@ -1,0 +1,5 @@
+structure,metric,contrast,diff,ci_lo,ci_hi,margin_pp,beyond_margin
+9NFU,esm_preserved_3A_rate,ensemble - baseline,1.6285535750000135,-0.1589447749999809,3.4446317750000066,7.1429,0
+9NFU,preserved_3A_rate,ensemble - baseline,-3.8517835250000187,-9.943177682499988,2.555416811874995,7.1429,0
+9NFU,delta_boltz_minus_esm,ensemble - baseline,-0.05480337100000002,-0.11360731788125002,0.0074534537749998755,7.1429,0
+9NFU,retention_5A,ensemble - baseline,-10.162499999999996,-15.932232142857137,-4.121428571428598,7.1429,0
